@@ -1,0 +1,104 @@
+---
+import gallery from "../data/tangible-dreams-gallery.json";
+
+const assetRoot = "/images/posts/tangible_dreams";
+const sections = [
+  {
+    folder: "exhibition",
+    id: "the-exhibition",
+    title: "The Exhibition",
+    label: "Tangible Dreams exhibition photo",
+    extension: "jpg",
+    images: gallery.exhibition
+  },
+  {
+    folder: "patterns",
+    id: "patterns-created-by-visitors",
+    title: "Patterns Created by Visitors",
+    label: "Visitor-created pattern",
+    extension: "webp",
+    images: gallery.patterns
+  }
+];
+---
+
+{sections.map(({ folder, id, title, label, extension, images }) => (
+  <>
+    <h3 id={id}>{title}</h3>
+    {folder === "exhibition" ? (
+      <p>
+        With support from the <a href="https://arts.mit.edu/camit/funding/" target="_blank" rel="noopener noreferrer">Council for the Arts at MIT (CAMIT)</a>,
+        <em> Tangible Dreams</em> was exhibited <strong>August 25–29, 2025</strong> in MIT's Stata Center (R&amp;D Commons, 4th floor).
+      </p>
+    ) : (
+      <p>
+        These are the patterns discovered and saved by visitors during the exhibition. Find others <a href="https://github.com/ccolas/tangible_dreams/tree/main/outputs" target="_blank" rel="noopener noreferrer">here</a>.
+      </p>
+    )}
+    <div class:list={["tangible-gallery", folder]} data-tangible-gallery>
+      {images.map(({ name, width, height }, index) => (
+        <a href={`${assetRoot}/${folder}/${name}.${extension}`}>
+          <img
+            src={`${assetRoot}/${folder}/thumbs/${name}.webp`}
+            alt={`${label} ${index + 1}`}
+            width={width}
+            height={height}
+            loading="lazy"
+            decoding="async"
+          >
+        </a>
+      ))}
+    </div>
+  </>
+))}
+
+<script>
+  type LightboxWindow = Window & {
+    openLightbox?: (urls: string[], index: number) => void;
+  };
+
+  document.querySelectorAll("[data-tangible-gallery]").forEach((gallery) => {
+    const links = [...gallery.querySelectorAll<HTMLAnchorElement>("a")];
+    const urls = links.map((link) => link.href);
+
+    links.forEach((link, index) => {
+      link.addEventListener("click", (event) => {
+        const openLightbox = (window as LightboxWindow).openLightbox;
+        if (!openLightbox || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        openLightbox(urls, index);
+      });
+    });
+  });
+</script>
+
+<style>
+  .tangible-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 1000px;
+    margin: 2em auto;
+  }
+
+  .tangible-gallery a {
+    display: block;
+    width: min(240px, 100%);
+    border-radius: 8px;
+    cursor: zoom-in;
+  }
+
+  .tangible-gallery.patterns a {
+    width: min(260px, 100%);
+  }
+
+  .tangible-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: inherit;
+  }
+</style>

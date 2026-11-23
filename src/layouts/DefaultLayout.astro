@@ -7,12 +7,14 @@ interface Props {
   title: string;
   description?: string;
   featuredImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = "",
-  featuredImage = site.defaultFeaturedImage
+  featuredImage = site.defaultFeaturedImage,
+  noindex = false
 } = Astro.props;
 const isHome = Astro.url.pathname === "/" || Astro.url.pathname === "/index.html";
 const fullTitle = `${title} – ${site.title}`;
@@ -33,6 +35,7 @@ const absolutePage = new URL(isHome ? "/" : Astro.url.pathname, Astro.site);
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
     <title>{fullTitle}</title>
     <meta name="description" content={description}>
+    {noindex && <meta name="robots" content="noindex">}
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content={fullTitle}>

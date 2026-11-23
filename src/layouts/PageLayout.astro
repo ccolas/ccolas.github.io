@@ -8,11 +8,12 @@ const { frontmatter } = Astro.props;
   title={frontmatter.title}
   description={frontmatter.description}
   featuredImage={frontmatter.featured_image}
+  noindex={frontmatter.noindex}
 >
   <section class="intro">
     <div class="wrap">
       <h1>{frontmatter.title}</h1>
-      <p>{frontmatter.subtitle}</p>
+      {frontmatter.subtitle && <p>{frontmatter.subtitle}</p>}
     </div>
   </section>
 
