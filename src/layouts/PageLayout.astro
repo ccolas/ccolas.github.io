@@ -1,7 +1,7 @@
 ---
 import DefaultLayout from "./DefaultLayout.astro";
 
-const { frontmatter } = Astro.props;
+const { frontmatter, showIntro = true } = Astro.props;
 ---
 
 <DefaultLayout
@@ -10,12 +10,14 @@ const { frontmatter } = Astro.props;
   featuredImage={frontmatter.featured_image}
   noindex={frontmatter.noindex}
 >
-  <section class="intro">
-    <div class="wrap">
-      <h1>{frontmatter.title}</h1>
-      {frontmatter.subtitle && <p>{frontmatter.subtitle}</p>}
-    </div>
-  </section>
+  {showIntro && (
+    <section class="intro">
+      <div class="wrap">
+        <h1>{frontmatter.title}</h1>
+        {frontmatter.subtitle && <p>{frontmatter.subtitle}</p>}
+      </div>
+    </section>
+  )}
 
   <section class="single">
     <div class="wrap">
