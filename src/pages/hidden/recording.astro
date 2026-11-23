@@ -1,0 +1,50 @@
+---
+import { Content, frontmatter } from "../../content/recording.md";
+import PageLayout from "../../layouts/PageLayout.astro";
+
+const recording = "/hidden/media/recording.m4a";
+---
+
+<PageLayout frontmatter={{ ...frontmatter, noindex: true }}>
+  <div class="recording-panel">
+    <div class="recording-copy"><Content /></div>
+    <audio controls preload="metadata" aria-label={frontmatter.title}>
+      <source src={recording} type="audio/mp4">
+    </audio>
+    <a class="btn" href={recording} download="recording.m4a">Download recording</a>
+  </div>
+</PageLayout>
+
+<style>
+  .recording-panel {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    max-width: 36rem;
+    margin: 1rem auto 2rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    border: 1px solid rgb(224 224 255 / 18%);
+    border-radius: 16px;
+    background: #0d0d43;
+    text-align: center;
+  }
+
+  .recording-copy :global(p) {
+    max-width: 100%;
+  }
+
+  audio {
+    display: block;
+    width: 100%;
+    color-scheme: dark;
+  }
+
+  .recording-panel .btn {
+    margin: 0;
+  }
+
+  .recording-panel :focus-visible {
+    outline: 2px solid #fe4791;
+    outline-offset: 4px;
+  }
+</style>
