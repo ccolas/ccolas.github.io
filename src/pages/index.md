@@ -8,6 +8,12 @@ featured_image: '/images/og-banner.png'
 
 I’m Cédric Colas, AI researcher and explorer.
 
+#### Supervision and mentoring
+
+I am currently unable to host interns or supervise PhD students. For opportunities within Flowers AI & CogSci, please see the <a href="https://flowers.inria.fr/jobs/" target="_blank" rel="noopener noreferrer">group’s open positions</a>.
+
+I remain open to occasional informal research mentoring and collaborations with researchers who already have a supervisor and institutional affiliation.
+
 
 #### Research
 
