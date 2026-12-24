@@ -9,7 +9,7 @@
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview"
   },
   "dependencies": {
-    "astro": "7.2.8"
+    "astro": "7.4.7"
   },
   "engines": {
     "node": ">=22.19.0"
